@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Models\User;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Validator;
 
 class CreateUser extends Command
 {
@@ -12,9 +13,7 @@ class CreateUser extends Command
 	 *
 	 * @var string
 	 */
-	protected $signature = 'user:create 
-                            {email : The email of the user} 
-                            {password : The password of the user}';
+	protected $signature = 'user:create';
 
 	/**
 	 * The console command description.
@@ -28,17 +27,26 @@ class CreateUser extends Command
 	 */
 	public function handle()
 	{
-		$email = $this->argument('email');
-		$password = $this->argument('password');
+		$email = $this->ask('Enter the email of the user');
+		$password = $this->secret('Enter the password (at least 4 characters)');
 
-		// Validation
-		if (strlen($password) < 4) {
-			$this->error('Password must be at least 4 characters long.');
-			return parent::FAILURE;
-		}
+		// Validate inputs using Laravel Validator
+		$validator = Validator::make(
+			[
+				'email'    => $email,
+				'password' => $password,
+			],
+			[
+				'email'    => 'required|email|unique:users,email',
+				'password' => 'required|min:4',
+			]
+		);
 
-		if (User::where('email', $email)->exists()) {
-			$this->error('A user with this email already exists.');
+		if ($validator->fails()) {
+			$this->error('Validation failed:');
+			foreach ($validator->errors()->all() as $error) {
+				$this->error('- ' . $error);
+			}
 			return parent::FAILURE;
 		}
 
