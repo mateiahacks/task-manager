@@ -14,14 +14,14 @@ export default {
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
             },
+            colors: {
+                primary: "#499AF9",
+                "primary-dark": "#3386E7",
+                "sky": "#F6F8FA",
+                "dark-gray": "#2F363D",
+                "light-gray": "#6A737D"
+            }
         },
-        colors: {
-            primary: "#499AF9",
-            "primary-dark": "#3386E7",
-            "sky": "#F6F8FA",
-            "dark-gray": "#2F363D",
-            "light-gray": "#6A737D"
-        }
     },
     plugins: [],
 };
