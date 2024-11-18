@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 return [
-	'greeting'             => 'გამარჯობა',
+	'greeting'             => 'გამარჯობა!',
 	'details'              => 'გთხოვთ შეიყვანოთ მონაცემები',
 	'email'                => 'ელ-ფოსტა',
 	'password'             => 'პაროლი',
