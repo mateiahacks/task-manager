@@ -1,4 +1,4 @@
-@props(['label', 'name'])
+@props(['label', 'name', 'id', 'type'])
 @php
     $defaults = [
         'type' => 'text',
@@ -12,4 +12,12 @@
 
 <x-forms.field :$label :$name >
     <input {{ $attributes($defaults) }} />
+    @if ($id === "password")
+        <img 
+            class="absolute top-8 right-8 cursor-pointer"
+            src={{ Vite::asset('resources/assets/images/eye-on.png') }} 
+            alt="eye"
+            id="toggle_password"
+        />
+    @endif
 </x-forms.field>

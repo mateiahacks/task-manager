@@ -1,7 +1,3 @@
-<?php
-$smile_img_path = 'resources/assets/images/smile.png';
-?>
-
 <form action="/login" class="w-2/3 space-y-6">
     <div class="flex justify-between mb-16">
         <div>
@@ -9,7 +5,7 @@ $smile_img_path = 'resources/assets/images/smile.png';
             <p class="text-light-gray mt-2">{{ __('login-page.details') }}</p>
         </div>
         <img 
-            src={{ Vite::asset($smile_img_path) }} 
+            src={{ Vite::asset('resources/assets/images/smile.png') }} 
             alt="smile" 
             class="w-18 h-12"
         />
@@ -18,12 +14,14 @@ $smile_img_path = 'resources/assets/images/smile.png';
         label="{{ __('login-page.email')}}"
         type="email"
         name="email" 
+        id="email"
         placeholder="{{ __('login-page.email_placeholder')}}"
     />
     <x-forms.input 
         label="{{ __('login-page.password')}}"
         type="password" 
         name="password" 
+        id="password"
         placeholder="{{ __('login-page.password_placeholder')}}"
     />
     <x-forms.button>
