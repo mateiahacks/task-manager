@@ -14,4 +14,7 @@ Route::middleware([CheckAuth::class])->group(function () {
 	Route::get('/tasks', [TaskController::class, 'index']);
 });
 
+// Auth
 Route::get('/login', [SessionController::class, 'create']);
+Route::post('/login', [SessionController::class, 'store']);
+Route::post('/logout', [SessionController::class, 'destroy']);

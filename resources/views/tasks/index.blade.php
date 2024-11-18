@@ -1,3 +1,9 @@
 <x-global-layout>
-    <h1>Tasks</h1>
+    <div>
+        <h1>Tasks</h1>
+        <form method="post" action="/logout">
+            @csrf
+            <button><- Log Out</button>
+        </form>
+    </div>
 </x-global-layout>

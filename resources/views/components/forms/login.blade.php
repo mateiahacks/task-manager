@@ -1,4 +1,5 @@
-<form action="/login" class="w-2/3 space-y-6">
+<form method="POST" action="/login" class="w-2/3 space-y-6">
+    @csrf
     <div class="flex justify-between mb-16">
         <div>
             <x-heading>{{ __('login-page.greeting') }}</x-heading>
