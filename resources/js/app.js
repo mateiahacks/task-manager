@@ -13,10 +13,10 @@ document.addEventListener('DOMContentLoaded', () => {
     togglePasswordButton.addEventListener('click', () => {
         if (passwordInput.type === 'password') {
             passwordInput.type = 'text';
-            togglePasswordButton.src = 'images/eye-on.png';
+            togglePasswordButton.src = 'images/eye-off.png';
         } else {
             passwordInput.type = 'password';
-            togglePasswordButton.src = 'images/eye-off.png';
+            togglePasswordButton.src = 'images/eye-on.png';
         }
     });
 });
