@@ -3,20 +3,22 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\LoginRequest;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
 
 class SessionController extends Controller
 {
-	public function create()
+	public function create(): RedirectResponse|View
 	{
 		if (Auth::check()) {
-			return redirect('tasks');
+			return redirect()->route('tasks.index');
 		}
 		return view('auth.login');
 	}
 
-	public function store(LoginRequest $request)
+	public function store(LoginRequest $request): RedirectResponse
 	{
 		$validated = $request->validated();
 
@@ -30,13 +32,13 @@ class SessionController extends Controller
 		// regenerate the ssion token
 		$request->session()->regenerate();
 
-		return redirect('/tasks');
+		return redirect()->route('tasks.index');
 	}
 
-	public function destroy()
+	public function destroy(): RedirectResponse
 	{
 		Auth::logout();
 
-		return redirect('/');
+		return redirect()->route('home');
 	}
 }
