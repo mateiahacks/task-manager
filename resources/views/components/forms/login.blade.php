@@ -5,11 +5,7 @@
             <x-heading>{{ __('login-page.greeting') }}</x-heading>
             <p class="text-light-gray mt-2">{{ __('login-page.details') }}</p>
         </div>
-        <img 
-            src={{ Vite::asset('resources/assets/images/smile.png') }} 
-            alt="smile" 
-            class="w-18 h-12"
-        />
+        <x-icons.smile />
     </div>
     <x-forms.input 
         label="{{ __('login-page.email')}}"

@@ -8,15 +8,23 @@ import.meta.glob([
 // Logic for toggle password visibility
 document.addEventListener('DOMContentLoaded', () => {
     const passwordInput = document.getElementById('password');
-    const togglePasswordButton = document.getElementById('toggle_password');
+    const togglePasswordOnButton = document.getElementById('toggle_password_on');
+    const togglePasswordOffButton = document.getElementById('toggle_password_off');
 
-    togglePasswordButton.addEventListener('click', () => {
+    togglePasswordOnButton.style.visibility = 'hidden';
+
+    const handleClick = () => {
         if (passwordInput.type === 'password') {
             passwordInput.type = 'text';
-            togglePasswordButton.src = 'images/eye-off.png';
+            togglePasswordOnButton.style.visibility = 'visible';
+            togglePasswordOffButton.style.visibility = 'hidden';
         } else {
             passwordInput.type = 'password';
-            togglePasswordButton.src = 'images/eye-on.png';
+            togglePasswordOnButton.style.visibility = 'hidden';
+            togglePasswordOffButton.style.visibility = 'visible';
         }
-    });
+    }
+
+    togglePasswordOnButton.addEventListener('click', handleClick);
+    togglePasswordOffButton.addEventListener('click', handleClick);
 });

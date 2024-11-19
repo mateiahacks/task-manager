@@ -16,13 +16,9 @@
         name={{ $name }} 
         id={{ $id }}
     />
-    @if ($id === "password")
-        <img 
-            class="absolute top-8 right-8 cursor-pointer"
-            src={{ Vite::asset('resources/assets/images/eye-on.png') }} 
-            alt="eye"
-            id="toggle_password"
-        />
+    @if ($type === "password")
+        <x-icons.eye-on class="absolute top-8 right-8 cursor-pointer" id="toggle_password_on"/>
+        <x-icons.eye-off class="absolute top-8 right-8 cursor-pointer" id="toggle_password_off"/>
     @endif
     <x-forms.error :name="$name" />
 </x-forms.field>
