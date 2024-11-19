@@ -18,7 +18,7 @@
         label="{{ __('login-page.password')}}"
         type="password" 
         name="password" 
-        id="password"
+        id="login_password"
         placeholder="{{ __('login-page.password_placeholder')}}"
     />
     <x-forms.button>
