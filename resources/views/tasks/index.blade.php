@@ -1,9 +1,5 @@
-<x-global-layout>
-    <div>
-        <h1>Tasks</h1>
-        <form method="post" action={{ route('logout') }}>
-            @csrf
-            <button><- Log Out</button>
-        </form>
+<x-dashboard-layout>
+    <div class="w-full">
+        <x-heading>{{ __('dashboard.tasks_heading') }}</x-heading>
     </div>
-</x-global-layout>
+</x-dashboard-layout>
