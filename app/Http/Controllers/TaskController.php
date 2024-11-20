@@ -9,7 +9,7 @@ class TaskController extends Controller
 {
 	public function index(): View
 	{
-		$tasks = Task::with('user')->simplePaginate(3);
+		$tasks = Task::with('user')->paginate(3);
 
 		return view('tasks.index', ['tasks' => $tasks]);
 	}

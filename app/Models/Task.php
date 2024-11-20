@@ -11,9 +11,9 @@ class Task extends Model
 	/** @use HasFactory<\Database\Factories\TaskFactory> */
 	use HasFactory;
 
-	use HasTranslations;
+	//use HasTranslations;
 
-	public $translatable = ['title', 'description'];
+	//public $translatable = ['title', 'description'];
 
 	protected $guarded = [];
 
