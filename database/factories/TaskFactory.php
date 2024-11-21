@@ -19,8 +19,14 @@ class TaskFactory extends Factory
 	{
 		return [
 			'user_id'     => User::factory(),
-			'title'       => fake()->sentence(4),
-			'description' => fake()->text(100),
+			'title'       => [
+				'en' => fake()->sentence(2),
+				'ka' => 'სათაური',
+			],
+			'description' => [
+				'en' => fake()->text(100),
+				'ka' => 'ჩემი დავალების ქართული აღწერა',
+			],
 			'due_date'    => fake()->date(),
 		];
 	}
