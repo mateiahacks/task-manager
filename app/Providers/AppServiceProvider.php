@@ -18,5 +18,7 @@ class AppServiceProvider extends ServiceProvider
 	 */
 	public function boot(): void
 	{
+		session()->put('locale', 'en');
+		app()->setLocale('en');
 	}
 }
