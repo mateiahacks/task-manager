@@ -4,7 +4,7 @@
 
 @font-face {
     font-family: 'Helvetica';
-    src: url('/public/fonts/Helvetica.otf');
+    src: url('/public/fonts/Helvetica.ttf');
 }
 
 body {
