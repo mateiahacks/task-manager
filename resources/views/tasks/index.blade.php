@@ -8,8 +8,15 @@
 @endphp
 
 <x-dashboard-layout>
-    <div class="w-full mb-14">
+    <div class="w-full mb-14 flex justify-between items-center">
         <x-heading>{{ __('dashboard.tasks_heading') }}</x-heading>
+        <div class="flex gap-6">
+            <x-forms.button size="sm" type="secondary"> DELETE OLD TASKS </x-forms.button>
+            <x-forms.button size="sm" class="space-x-2 items-center"> 
+                <x-icons.plus-circle class="mb-1" />
+                <p>ADD TASK</p>    
+            </x-forms.button>
+        </div>
     </div>
     <div class="w-full flex [&>*]:py-6 [&>*]:px-10 border-b text-lg">
         <div class="w-[20%]">Task name</div>
