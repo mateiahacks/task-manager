@@ -34,4 +34,13 @@ class TaskController extends Controller
 
 		return redirect()->back();
 	}
+
+	public function deleteOldTasks()
+	{
+		error_log('delteee old');
+		// Delete all tasks where due_date is in the past
+		Task::where('due_date', '<', now())->delete();
+
+		return redirect()->back();
+	}
 }

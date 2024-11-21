@@ -11,11 +11,15 @@
     <div class="w-full mb-14 flex justify-between items-center">
         <x-heading>{{ __('dashboard.tasks_heading') }}</x-heading>
         <div class="flex gap-6">
-            <x-forms.button size="sm" type="secondary"> DELETE OLD TASKS </x-forms.button>
+            <x-forms.button size="sm" variant="secondary" form="delete-old"> DELETE OLD TASKS </x-forms.button>
             <x-forms.button size="sm" class="space-x-2 items-center"> 
                 <x-icons.plus-circle class="mb-1" />
                 <p>ADD TASK</p>    
             </x-forms.button>
+
+            <form id="delete-old" method="POST" action={{ route('tasks.deleteOld') }} class="hidden">
+                @csrf
+            </form>
         </div>
     </div>
     <div class="w-full flex [&>*]:py-6 [&>*]:px-10 border-b text-lg">
@@ -62,7 +66,7 @@
             <a href="" class="text-dark-gray underline">Edit</a>
             <a href="" class="text-dark-gray underline">Show</a>
         </div>
-        <form id="delete-form/{{$task->id}}" method="POST" action="/tasks/{{$task->id}}" class="hidden">
+        <form id="delete-form/{{$task->id}}" method="POST" action={{ route('tasks.delete', ['task'=>$task->id]) }} class="hidden">
             @csrf
             @method('DELETE')
         </form>
