@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Task;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
@@ -28,16 +29,15 @@ class TaskController extends Controller
 		return view('tasks.index', compact('tasks'));
 	}
 
-	public function destroy(Task $task)
+	public function destroy(Task $task): RedirectResponse
 	{
 		$task->delete();
 
 		return redirect()->back();
 	}
 
-	public function deleteOldTasks()
+	public function deleteOldTasks(): RedirectResponse
 	{
-		error_log('delteee old');
 		// Delete all tasks where due_date is in the past
 		Task::where('due_date', '<', now())->delete();
 
