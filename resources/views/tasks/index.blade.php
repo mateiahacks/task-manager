@@ -51,7 +51,7 @@
         <div class="w-[24%]">{{ __('dashboard.actions_column') }}</div>
     </div>
     @foreach ($tasks as $task)
-    <div class="w-full flex [&>*]:py-6 [&>*]:px-10 border-b">
+    <div class="w-full flex [&>*]:py-4 [&>*]:px-10">
         <div class="w-[20%] text-nowrap overflow-hidden text-light-gray">{{ $task->title }}</div>
         <div class="w-[30%] text-nowrap overflow-hidden text-light-gray"> {{$task->description}} </div>
         <div class="w-[13%] text-light-gray">{{ explode(' ',formatDate($task->created_at))[0] }}</div>
@@ -61,7 +61,7 @@
             ])>
             {{ formatDate($task->due_date) }}
         </div>
-        <div class="w-[24%] space-x-8">
+        <div class="w-[24%] space-x-8 flex flex-nowrap">
             <button form="delete-form/{{$task->id}}" class="text-dark-gray underline">{{ __('dashboard.delete') }}</button>
             <a href="" class="text-dark-gray underline">{{ __('dashboard.edit') }}</a>
             <a href="" class="text-dark-gray underline">{{ __('dashboard.show') }}</a>

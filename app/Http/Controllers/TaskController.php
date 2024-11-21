@@ -23,7 +23,7 @@ class TaskController extends Controller
 			$query->orderBy($request->sort_by, $request->sort_order);
 		}
 
-		$tasks = $query->paginate(5);
+		$tasks = $query->paginate(8);
 
 		return view('tasks.index', compact('tasks'));
 	}
