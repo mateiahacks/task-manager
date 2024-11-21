@@ -58,10 +58,14 @@
             {{ formatDate($task->due_date) }}
         </div>
         <div class="w-[24%] space-x-8">
-            <a href="" class="text-dark-gray underline">Delete</a>
+            <button form="delete-form/{{$task->id}}" class="text-dark-gray underline">Delete</button>
             <a href="" class="text-dark-gray underline">Edit</a>
             <a href="" class="text-dark-gray underline">Show</a>
         </div>
+        <form id="delete-form/{{$task->id}}" method="POST" action="/tasks/{{$task->id}}" class="hidden">
+            @csrf
+            @method('DELETE')
+        </form>
     </div>
     @endforeach
     <div class="w-full flex justify-center mt-20">
