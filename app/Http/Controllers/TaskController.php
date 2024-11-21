@@ -3,15 +3,23 @@
 namespace App\Http\Controllers;
 
 use App\Models\Task;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
 class TaskController extends Controller
 {
-	public function index(): View
+	public function index(Request $request): View
 	{
-		$tasks = Task::where('user_id', Auth::user()->id)->with('user')->paginate(5);
+		$query = Task::where('user_id', Auth::user()->id);
 
-		return view('tasks.index', ['tasks' => $tasks]);
+		// Filter for tasks with past due dates if requested
+		if ($request->has('past_due')) {
+			$query->where('due_date', '<', now());
+		}
+
+		$tasks = $query->paginate(5);
+
+		return view('tasks.index', compact('tasks'));
 	}
 }
