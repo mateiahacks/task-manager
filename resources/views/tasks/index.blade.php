@@ -2,6 +2,9 @@
     function formatDate(string $date): string {
         return str_replace('-', '/', $date); 
     }
+    function filterURL(array $filters) {
+        return route('tasks.index', array_merge(request()->all(), $filters));
+    }
 @endphp
 
 <x-dashboard-layout>
@@ -11,8 +14,29 @@
     <div class="w-full flex [&>*]:py-6 [&>*]:px-10 border-b text-lg">
         <div class="w-[20%]">Task name</div>
         <div class="w-[30%]">Description</div>
-        <div class="w-[13%]">Created at</div>
-        <div class="w-[13%]">Due Date</div>
+        <div class="w-[13%] flex items-center gap-3">
+            <p>Created at</p>
+            <div>
+                <a href={{ filterURL(['sort_by' => 'created_at', 'sort_order' => 'asc']) }}>
+                    <x-icons.sort-up />
+                </a>
+                <a href={{ filterURL(['sort_by' => 'created_at', 'sort_order' => 'desc']) }}>
+                    <x-icons.sort-down />
+                </a>
+
+            </div>
+        </div>
+        <div class="w-[13%] flex items-center gap-3">
+            <p>Due Date</p>
+            <div>
+                <a href={{ filterURL(['sort_by' => 'due_date', 'sort_order' => 'asc']) }}>
+                    <x-icons.sort-up />
+                </a>
+                <a href={{ filterURL(['sort_by' => 'due_date', 'sort_order' => 'desc']) }}>
+                    <x-icons.sort-down />
+                </a>
+            </div>
+        </div>
         <div class="w-[24%]">Actions</div>
     </div>
     @foreach ($tasks as $task)

@@ -18,6 +18,11 @@ class TaskController extends Controller
 			$query->where('due_date', '<', now());
 		}
 
+		// Apply sorting if specified
+		if ($request->has('sort_by') && $request->has('sort_order')) {
+			$query->orderBy($request->sort_by, $request->sort_order);
+		}
+
 		$tasks = $query->paginate(5);
 
 		return view('tasks.index', compact('tasks'));
