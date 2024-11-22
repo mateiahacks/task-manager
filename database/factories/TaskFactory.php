@@ -2,7 +2,6 @@
 
 namespace Database\Factories;
 
-use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,16 +17,16 @@ class TaskFactory extends Factory
 	public function definition(): array
 	{
 		return [
-			'user_id'     => User::factory(),
+			'user_id'     => fake()->numberBetween(1, 2),
 			'title'       => [
-				'en' => fake()->sentence(2),
-				'ka' => 'სათაური',
+				'en' => fake('en_US')->realText(15),
+				'ka' => fake('ka_GE')->realText(15),
 			],
 			'description' => [
-				'en' => fake()->text(100),
-				'ka' => 'ჩემი დავალების ქართული აღწერა',
+				'en' => fake('en_US')->realText(100),
+				'ka' => fake('ka_GE')->realText(100),
 			],
-			'due_date'    => fake()->date(),
+			'due_date'    => now()->addDays(rand(-365, 365)),
 		];
 	}
 }
