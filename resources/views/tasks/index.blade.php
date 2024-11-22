@@ -1,7 +1,4 @@
 @php
-    function formatDate(string $date): string {
-        return str_replace('-', '/', $date); 
-    }
     function filterURL(array $filters) {
         return route('tasks.index', array_merge(request()->all(), $filters));
     }
@@ -54,12 +51,12 @@
     <div class="w-full flex [&>*]:py-4 [&>*]:px-10">
         <div class="w-[20%] text-nowrap overflow-hidden text-light-gray">{{ $task->title }}</div>
         <div class="w-[30%] text-nowrap overflow-hidden text-light-gray"> {{$task->description}} </div>
-        <div class="w-[13%] text-light-gray">{{ explode(' ',formatDate($task->created_at))[0] }}</div>
+        <div class="w-[13%] text-light-gray">{{ Carbon\Carbon::parse($task->created_at)->format('Y/m/d') }}</div>
         <div @class([
                 'w-[13%] text-light-gray',
                 'text-red-500' => $task->due_date < now()
             ])>
-            {{ formatDate($task->due_date) }}
+            {{ Carbon\Carbon::parse($task->due_date)->format('Y/m/d') }}
         </div>
         <div class="w-[24%] space-x-8 flex flex-nowrap">
             <button form="delete-form/{{$task->id}}" class="text-dark-gray underline">{{ __('dashboard.delete') }}</button>
