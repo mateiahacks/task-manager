@@ -11,6 +11,11 @@ Route::get('lang/{locale}', [LocaleController::class, 'index'])->name('change.la
 Route::middleware('auth')->group(function () {
 	Route::get('/', [AppController::class, 'index'])->name('home');
 	Route::get('/tasks', [TaskController::class, 'index'])->name('tasks.index');
+	Route::delete('/tasks/{task}', [TaskController::class, 'destroy'])
+		->name('tasks.delete')
+		->can('delete', 'task');
+	Route::post('/tasks/delete_old', [TaskController::class, 'deleteOldTasks'])
+		->name('tasks.deleteOld');
 });
 
 // Auth
