@@ -2,6 +2,7 @@
 @php
     $defaults = [
         'value' => old($name)
+        
     ];
     $input_class = [
         'w-full rounded-2xl bg-sky focus:border focus:border-primary focus:outline-none',
@@ -15,20 +16,19 @@
 <x-forms.field :$size :$label :$name x-data="{ showPassword: false }">
 
     @if($id === "login_password")
-        <input 
+            <input 
             {{ $attributes($defaults) }} 
-            @class($input_class)
             :type="showPassword ? 'text' : 'password'"
-            name={{ $name }} 
-            id={{ $id }}
+            id="{{ $id }}"
+            name="{{ $name }}"
+            @class($input_class)
         />
     @else
         <input 
             {{ $attributes($defaults) }} 
+            type="{{ $type }}"
+            name="{{ $name }}"
             @class($input_class)
-            type={{ $type }}
-            name={{ $name }} 
-            id={{ $id }}
         />
     @endif
 

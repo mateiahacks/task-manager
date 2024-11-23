@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\TaskRequest;
 use App\Models\Task;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -42,6 +43,21 @@ class TaskController extends Controller
 	public function create(): View
 	{
 		return view('tasks.create');
+	}
+
+	public function store(TaskRequest $request): RedirectResponse
+	{
+		$validated = $request->validated();
+
+		$task = new Task();
+		$task->title = ['en' => $validated['title_en'], 'ka' => $validated['title_ka']];
+		$task->description = ['en' => $validated['description_en'], 'ka' => $validated['description_ka']];
+		$task->due_date = $validated['due_date'];
+		$task->user_id = Auth::user()->id;
+
+		$task->save();
+
+		return redirect()->route('tasks.index');
 	}
 
 	public function destroy(Task $task): RedirectResponse
