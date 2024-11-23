@@ -1,12 +1,12 @@
 <x-dashboard-layout>
     <div class="w-full mb-20 flex justify-between items-center">
         <x-heading>{{ $task->title }}</x-heading>
-        <div>
+        <a href={{ route('tasks.edit', ['task' => $task->id]) }}>
             <x-forms.button size="sm" variant="secondary" class="flex gap-4">
                 <x-icons.edit class="mb-2"/>
                 <p>{{ __('task.edit') }}</p>
             </x-forms.button>
-        </div>
+        </a>
     </div>
     <div class="mb-14">
         <p class="text-sm text-light-gray mb-3">{{ __('task.description') }}</p>

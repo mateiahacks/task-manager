@@ -12,6 +12,7 @@ Route::middleware('auth')->group(function () {
 	Route::get('/', [AppController::class, 'index'])->name('home');
 	Route::get('/tasks', [TaskController::class, 'index'])->name('tasks.index');
 	Route::get('/tasks/{task}', [TaskController::class, 'show'])->name('tasks.show');
+	Route::get('/tasks/{task}/edit', [TaskController::class, 'edit'])->name('tasks.edit');
 	Route::delete('/tasks/{task}', [TaskController::class, 'destroy'])
 		->name('tasks.delete')
 		->can('delete', 'task');
