@@ -61,7 +61,7 @@
         <div class="w-[24%] space-x-8 flex flex-nowrap">
             <button form="delete-form/{{$task->id}}" class="text-dark-gray underline">{{ __('dashboard.delete') }}</button>
             <a href="" class="text-dark-gray underline">{{ __('dashboard.edit') }}</a>
-            <a href="" class="text-dark-gray underline">{{ __('dashboard.show') }}</a>
+            <a href={{ route('tasks.show', ['task'=>$task->id]) }} class="text-dark-gray underline">{{ __('dashboard.show') }}</a>
         </div>
         <form id="delete-form/{{$task->id}}" method="POST" action={{ route('tasks.delete', ['task'=>$task->id]) }} class="hidden">
             @csrf
