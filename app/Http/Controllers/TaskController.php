@@ -39,6 +39,11 @@ class TaskController extends Controller
 		return view('tasks.edit', compact('task'));
 	}
 
+	public function create(): View
+	{
+		return view('tasks.create');
+	}
+
 	public function destroy(Task $task): RedirectResponse
 	{
 		$task->delete();

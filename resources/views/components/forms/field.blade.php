@@ -1,9 +1,13 @@
-@props(['label', 'name'])
+@props(['label', 'name', 'size'])
 
 <div {{ $attributes }}>
     <div class="relative">
         @if ($label)
-            <label class="absolute left-7 top-4">{{ $label }}</label>
+            <label 
+            @class([
+                "absolute left-7 top-4",
+                "text-xs" => $size === "sm",
+            ])>{{ $label }}</label>
         @endif
         {{ $slot }}
     </div>

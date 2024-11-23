@@ -9,10 +9,12 @@
         <x-heading>{{ __('dashboard.tasks_heading') }}</x-heading>
         <div class="flex gap-6">
             <x-forms.button size="sm" variant="secondary" form="delete-old"> {{ __('dashboard.delete_old_tasks') }} </x-forms.button>
-            <x-forms.button size="sm" class="space-x-2 items-center"> 
-                <x-icons.plus-circle class="mb-1" />
-                <p>{{ __('dashboard.add_task') }}</p>    
-            </x-forms.button>
+            <a href={{ route('tasks.create') }}>
+                <x-forms.button size="sm" class="space-x-2 items-center"> 
+                    <x-icons.plus-circle class="mb-1" />
+                    <p>{{ __('dashboard.add_task') }}</p>    
+                </x-forms.button>
+            </a>
 
             <form id="delete-old" method="POST" action={{ route('tasks.deleteOld') }} class="hidden">
                 @csrf

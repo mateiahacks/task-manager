@@ -10,3 +10,19 @@
 body {
     font-family: "Helvetica";
 }
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    background: transparent;
+    bottom: 0;
+    cursor: pointer;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: auto;
+    width: auto;
+}
+input[type="date"]::-webkit-calendar-picker-indicator:focus {
+    border: 1px solid #499AF9; 
+    border-radius: 1rem;
+}
