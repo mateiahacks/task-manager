@@ -11,7 +11,7 @@
     'flex items-center justify-center px-6 text center text-nowrap',
     $primaryClass => $variant === 'primary',  
     $secondaryClass => $variant === 'secondary',  
-    'h-12 text-[14px] pt-1' => $size === 'sm',
+    'h-12 text-[13px] pt-1' => $size === 'sm',
     'h-20' => $size === 'lg',
     $class ?? $class,
   ])
