@@ -14,4 +14,9 @@ class TaskPolicy
 	{
 		return $task->user()->is($user);
 	}
+
+	public function update(User $user, Task $task): bool
+	{
+		return $task->user()->is($user);
+	}
 }
