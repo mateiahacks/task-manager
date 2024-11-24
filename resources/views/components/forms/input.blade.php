@@ -24,12 +24,14 @@
             @class($input_class)
         />
     @else
-        <input 
-            {{ $attributes($defaults) }} 
-            type="{{ $type }}"
-            name="{{ $name }}"
-            @class($input_class)
-        />
+        <div class="relative">
+            <input 
+                {{ $attributes($defaults) }} 
+                type="{{ $type }}"
+                name="{{ $name }}"
+                @class($input_class)
+            />
+        </div>
     @endif
 
     @if ($id === "login_password")
