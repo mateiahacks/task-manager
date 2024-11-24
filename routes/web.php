@@ -18,6 +18,7 @@ Route::middleware('auth')->group(function () {
 	Route::delete('/tasks/{task}', [TaskController::class, 'destroy'])
 		->name('tasks.delete')
 		->can('delete', 'task');
+	Route::patch('/tasks/{task}', [TaskController::class, 'update'])->name('tasks.update');
 	Route::post('/tasks/delete_old', [TaskController::class, 'deleteOldTasks'])
 		->name('tasks.deleteOld');
 });

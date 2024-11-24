@@ -45,6 +45,19 @@ class TaskController extends Controller
 		return view('tasks.create');
 	}
 
+	public function update(TaskRequest $request, Task $task): RedirectResponse
+	{
+		$validated = $request->validated();
+
+		$task->title = ['en' => $validated['title_en'], 'ka' => $validated['title_ka']];
+		$task->description = ['en' => $validated['description_en'], 'ka' => $validated['description_ka']];
+		$task->due_date = $validated['due_date'];
+
+		$task->save();
+
+		return redirect()->route('tasks.show', $task->id);
+	}
+
 	public function store(TaskRequest $request): RedirectResponse
 	{
 		$validated = $request->validated();

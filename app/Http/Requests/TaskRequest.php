@@ -22,10 +22,10 @@ class TaskRequest extends FormRequest
 	public function rules(): array
 	{
 		return [
-			'title_en'       => 'required|string|regex:/^[a-zA-Z\s]+$/', // English text only
-			'title_ka'       => 'required|string|regex:/^[\p{Georgian}\s]+$/u', // Georgian text only
-			'description_en' => 'required|string|regex:/^[a-zA-Z\s]+$/', // English text only
-			'description_ka' => 'required|string|regex:/^[\p{Georgian}\s]+$/u', // Georgian text only
+			'title_en'       => "required|string|min:3|regex:/^[a-zA-Z\s.,?!':;-_—\"'-]+$/", // English text only
+			'title_ka'       => "required|string|min:3|regex:/^[\p{Georgian}\s.,?!':;-_—\"-]+$/u", // Georgian text only
+			'description_en' => "required|string|min:3|regex:/^[a-zA-Z\s.,?!':;-_—\"-]+$/", // English text only
+			'description_ka' => "required|string|min:3|regex:/^[\p{Georgian}\s.,?!':;_—\"-]+$/u", // Georgian text only
 			'due_date'       => 'required|date|after_or_equal:today',
 		];
 	}
