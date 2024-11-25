@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\TaskRequest;
 use App\Models\Task;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -27,6 +28,41 @@ class TaskController extends Controller
 		$tasks = $query->paginate(8);
 
 		return view('tasks.index', compact('tasks'));
+	}
+
+	public function show(Task $task): View
+	{
+		return view('tasks.show', compact('task'));
+	}
+
+	public function edit(Task $task): View
+	{
+		return view('tasks.edit', compact('task'));
+	}
+
+	public function create(): View
+	{
+		return view('tasks.create');
+	}
+
+	public function update(TaskRequest $request, Task $task): RedirectResponse
+	{
+		$task->update(array_merge(
+			$request->validated(),
+			['user_id' => Auth::id()]
+		));
+
+		return redirect()->route('tasks.show', $task->id);
+	}
+
+	public function store(TaskRequest $request): RedirectResponse
+	{
+		Task::create(array_merge(
+			$request->validated(),
+			['user_id' => Auth::id()]
+		));
+
+		return redirect()->route('tasks.index');
 	}
 
 	public function destroy(Task $task): RedirectResponse

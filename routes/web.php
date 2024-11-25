@@ -11,9 +11,16 @@ Route::get('lang/{locale}', [LocaleController::class, 'index'])->name('change.la
 Route::middleware('auth')->group(function () {
 	Route::get('/', [AppController::class, 'index'])->name('home');
 	Route::get('/tasks', [TaskController::class, 'index'])->name('tasks.index');
+	Route::get('/tasks/create', [TaskController::class, 'create'])->name('tasks.create');
+	Route::post('/tasks', [TaskController::class, 'store'])->name('tasks.store');
+	Route::get('/tasks/{task}', [TaskController::class, 'show'])->name('tasks.show');
+	Route::get('/tasks/{task}/edit', [TaskController::class, 'edit'])->name('tasks.edit');
 	Route::delete('/tasks/{task}', [TaskController::class, 'destroy'])
 		->name('tasks.delete')
 		->can('delete', 'task');
+	Route::patch('/tasks/{task}', [TaskController::class, 'update'])
+		->name('tasks.update')
+		->can('update', 'task');
 	Route::post('/tasks/delete_old', [TaskController::class, 'deleteOldTasks'])
 		->name('tasks.deleteOld');
 });

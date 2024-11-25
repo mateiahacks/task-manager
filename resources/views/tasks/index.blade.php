@@ -9,10 +9,12 @@
         <x-heading>{{ __('dashboard.tasks_heading') }}</x-heading>
         <div class="flex gap-6">
             <x-forms.button size="sm" variant="secondary" form="delete-old"> {{ __('dashboard.delete_old_tasks') }} </x-forms.button>
-            <x-forms.button size="sm" class="space-x-2 items-center"> 
-                <x-icons.plus-circle class="mb-1" />
-                <p>{{ __('dashboard.add_task') }}</p>    
-            </x-forms.button>
+            <a href={{ route('tasks.create') }}>
+                <x-forms.button size="sm" class="space-x-2 items-center"> 
+                    <x-icons.plus-circle class="mb-1" />
+                    <p>{{ __('dashboard.add_task') }}</p>    
+                </x-forms.button>
+            </a>
 
             <form id="delete-old" method="POST" action={{ route('tasks.deleteOld') }} class="hidden">
                 @csrf
@@ -60,8 +62,8 @@
         </div>
         <div class="w-[24%] space-x-8 flex flex-nowrap">
             <button form="delete-form/{{$task->id}}" class="text-dark-gray underline">{{ __('dashboard.delete') }}</button>
-            <a href="" class="text-dark-gray underline">{{ __('dashboard.edit') }}</a>
-            <a href="" class="text-dark-gray underline">{{ __('dashboard.show') }}</a>
+            <a href={{ route('tasks.edit', ['task' => $task->id]) }} class="text-dark-gray underline">{{ __('dashboard.edit') }}</a>
+            <a href={{ route('tasks.show', ['task'=>$task->id]) }} class="text-dark-gray underline">{{ __('dashboard.show') }}</a>
         </div>
         <form id="delete-form/{{$task->id}}" method="POST" action={{ route('tasks.delete', ['task'=>$task->id]) }} class="hidden">
             @csrf
