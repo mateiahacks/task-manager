@@ -22,24 +22,24 @@ class TaskRequest extends FormRequest
 	public function rules(): array
 	{
 		return [
-			'title_en'       => "required|string|min:3|regex:/^[a-zA-Z\s.,?!':;-_—\"'-]+$/", // English text only
-			'title_ka'       => "required|string|min:3|regex:/^[\p{Georgian}\s.,?!':;-_—\"-]+$/u", // Georgian text only
-			'description_en' => "required|string|min:3|regex:/^[a-zA-Z\s.,?!':;-_—\"-]+$/", // English text only
-			'description_ka' => "required|string|min:3|regex:/^[\p{Georgian}\s.,?!':;_—\"-]+$/u", // Georgian text only
-			'due_date'       => 'required|date|after_or_equal:today',
+			'title.en'              => "required|string|min:3|regex:/^[a-zA-Z0-9\s.,?!':;-_—\"'-]+$/", // English text only
+			'title.ka'              => "required|string|min:3|regex:/^[\p{Georgian}0-9\s.,?!':;-_—\"-]+$/u", // Georgian text only
+			'description.en'        => "required|string|min:3|regex:/^[a-zA-Z0-9\s.,?!':;-_—\"-]+$/", // English text only
+			'description.ka'        => "required|string|min:3|regex:/^[\p{Georgian}0-9\s.,?!':;_—\"-]+$/u", // Georgian text only
+			'due_date'              => 'required|date|after_or_equal:today',
 		];
 	}
 
 	public function messages()
 	{
 		return [
-			'title_en.regex'          => __('task-validation.title_en.regex'),
-			'title_ka.regex'          => __('task-validation.title_ka.regex'),
-			'description_en.regex'    => __('task-validation.description_en.regex'),
-			'description_ka.regex'    => __('task-validation.description_ka.regex'),
-			'due_date_required'       => __('task-validation.due_date_required'),
-			'due_date.date'           => __('task-validation.due_date.date'),
-			'due_date.after_or_equal' => __('task-validation.due_date.after_or_equal'),
+			'title.en.regex'           => __('task-validation.title_en.regex'),
+			'title.ka.regex'           => __('task-validation.title_ka.regex'),
+			'description.en.regex'     => __('task-validation.description_en.regex'),
+			'description.ka.regex'     => __('task-validation.description_ka.regex'),
+			'due_date.required'        => __('task-validation.due_date_required'),
+			'due_date.date'            => __('task-validation.due_date.date'),
+			'due_date.after_or_equal'  => __('task-validation.due_date.after_or_equal'),
 		];
 	}
 }

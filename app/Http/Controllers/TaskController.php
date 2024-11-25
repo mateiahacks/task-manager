@@ -47,28 +47,20 @@ class TaskController extends Controller
 
 	public function update(TaskRequest $request, Task $task): RedirectResponse
 	{
-		$validated = $request->validated();
-
-		$task->title = ['en' => $validated['title_en'], 'ka' => $validated['title_ka']];
-		$task->description = ['en' => $validated['description_en'], 'ka' => $validated['description_ka']];
-		$task->due_date = $validated['due_date'];
-
-		$task->save();
+		$task->update(array_merge(
+			$request->validated(),
+			['user_id' => Auth::id()]
+		));
 
 		return redirect()->route('tasks.show', $task->id);
 	}
 
 	public function store(TaskRequest $request): RedirectResponse
 	{
-		$validated = $request->validated();
-
-		$task = new Task();
-		$task->title = ['en' => $validated['title_en'], 'ka' => $validated['title_ka']];
-		$task->description = ['en' => $validated['description_en'], 'ka' => $validated['description_ka']];
-		$task->due_date = $validated['due_date'];
-		$task->user_id = Auth::user()->id;
-
-		$task->save();
+		Task::create(array_merge(
+			$request->validated(),
+			['user_id' => Auth::id()]
+		));
 
 		return redirect()->route('tasks.index');
 	}

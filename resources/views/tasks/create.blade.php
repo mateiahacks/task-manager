@@ -7,20 +7,20 @@
                 <x-forms.input 
                     placeholder="{{ __('task-form.name_placeholder_en') }}"
                     size="sm"
-                    name="title_en"
+                    name="title[en]"
                 />
                 <x-forms.input 
                     placeholder="{{ __('task-form.name_placeholder_ka') }}"
                     size="sm"
-                    name="title_ka"
+                    name="title[ka]"
                 />
                 <x-forms.textarea 
                     placeholder="{{ __('task-form.desc_placeholder_en') }}"
-                    name="description_en"
+                    name="description[en]"
                 />
                 <x-forms.textarea 
                     placeholder="{{ __('task-form.name_placeholder_ka') }}"
-                    name="description_ka"
+                    name="description[ka]"
                 />
                 <x-forms.input 
                     placeholder="{{ __('task-form.due_date') }}"
