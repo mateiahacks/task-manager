@@ -13,15 +13,15 @@
             />
 
             <div class="flex flex-col gap-10">
-                <a href={{ route('tasks.index') }} class="flex items-center gap-3 cursor-pointer">
+                <a href="{{ route('tasks.index') }}" class="flex items-center gap-3 cursor-pointer">
                     <x-icons.task />
                     <p>{{ __('dashboard.my_tasks') }}</p>
                 </a>
-                <a href={{ route('tasks.index', ['past_due' => true]) }} class="flex items-center gap-3 cursor-pointer">
+                <a href="{{ route('tasks.index', ['past_due' => true]) }}" class="flex items-center gap-3 cursor-pointer">
                     <x-icons.hourglass />
                     <p>{{ __('dashboard.due_tasks') }}</p>
                 </a>
-                <a class="flex items-center gap-3 cursor-pointer">
+                <a href="{{ route('auth.edit') }}" class="flex items-center gap-3 cursor-pointer">
                     <x-icons.profile />
                     <p>{{ __('dashboard.profile') }}</p>
                 </a>

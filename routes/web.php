@@ -23,6 +23,8 @@ Route::middleware('auth')->group(function () {
 		->can('update', 'task');
 	Route::post('/tasks/delete_old', [TaskController::class, 'deleteOldTasks'])
 		->name('tasks.deleteOld');
+
+	Route::get('/profile', [SessionController::class, 'edit'])->name('auth.edit');
 });
 
 // Auth

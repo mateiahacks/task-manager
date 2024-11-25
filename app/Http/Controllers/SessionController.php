@@ -35,6 +35,11 @@ class SessionController extends Controller
 		return redirect()->route('tasks.index');
 	}
 
+	public function edit(): View
+	{
+		return view('auth.edit');
+	}
+
 	public function destroy(): RedirectResponse
 	{
 		Auth::logout();
