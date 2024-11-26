@@ -1,5 +1,5 @@
 @php
-$img_path = '/storage/cover.png';
+$img_path = Storage::url('covers/cover.png');
 @endphp
 
 <x-global-layout>

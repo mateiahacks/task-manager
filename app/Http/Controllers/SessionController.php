@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\LoginRequest;
+use App\Http\Requests\ProfileRequest;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
@@ -38,6 +40,26 @@ class SessionController extends Controller
 	public function edit(): View
 	{
 		return view('auth.edit', ['user' => Auth::user()]);
+	}
+
+	public function update(ProfileRequest $request): RedirectResponse
+	{
+		$user = User::find(Auth::user()->id);
+
+		// Handle cover image if uploaded
+		if ($request->hasFile('cover')) {
+			$request->file('cover')->storeAs('covers', 'cover.png', 'public');
+		}
+
+		// Handle avatar if uploaded
+		if ($request->hasFile('avatar')) {
+			$avatarName = $user->email . '.' . $request->file('avatar')->extension();
+			$user->avatar = $request->file('avatar')->storeAs('avatars', $avatarName, 'public');
+		}
+
+		$user->save();
+
+		return redirect()->back()->with('success', 'Profile updated successfully!');
 	}
 
 	public function destroy(): RedirectResponse

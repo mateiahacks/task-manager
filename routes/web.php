@@ -25,6 +25,7 @@ Route::middleware('auth')->group(function () {
 		->name('tasks.deleteOld');
 
 	Route::get('/profile', [SessionController::class, 'edit'])->name('auth.edit');
+	Route::patch('/profile', [SessionController::class, 'update'])->name('auth.update');
 });
 
 // Auth

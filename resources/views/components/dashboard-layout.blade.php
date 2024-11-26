@@ -1,6 +1,5 @@
 @php
-    $img_url = '/storage/profile.png';
-    $font_size = '';
+    $img_url = Storage::url(Auth::user()->avatar ? Auth::user()->avatar : 'avatars/profile.png');
 @endphp
 
 <x-global-layout>
@@ -38,7 +37,7 @@
     </div>
     <div class="w-[88%] h-full relative p-24">
         {{ $slot }}
-        <div class="absolute bottom-10 right-16">
+        <div class="fixed bottom-10 right-16">
             <x-lang-switcher />
         </div>
     </div>
