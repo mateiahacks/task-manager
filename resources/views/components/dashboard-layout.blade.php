@@ -35,7 +35,7 @@
             </button>
         </form>
     </div>
-    <div class="w-[88%] h-full relative p-24">
+    <div class="w-[88%] h-full relative p-24 overflow-auto">
         {{ $slot }}
         <div class="fixed bottom-10 right-16">
             <x-lang-switcher />
