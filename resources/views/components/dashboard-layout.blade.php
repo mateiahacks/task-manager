@@ -1,5 +1,5 @@
 @php
-    $img_url = 'resources/assets/images/profile.png';
+    $img_url = '/storage/profile.png';
     $font_size = '';
 @endphp
 
@@ -8,7 +8,7 @@
         <div class="space-y-28 flex flex-col items-center">
             <img 
                 class="w-24 rounded-full"
-                src={{ Vite::asset($img_url) }} 
+                src={{ $img_url }} 
                 alt="profile" 
             />
 

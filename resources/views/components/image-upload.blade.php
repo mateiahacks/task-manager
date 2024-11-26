@@ -1,0 +1,30 @@
+@props(['id', 'defaultImage', 'currentImage', 'text'])
+
+<div x-data="{ fileUrl: '{{ $currentImage }}' }" class="flex items-center gap-4">
+    <template x-if="fileUrl">
+        <img :src="fileUrl" alt="Preview" class="w-20 h-20 object-cover" />
+    </template>
+    <label
+        for="{{ $id }}"
+        @class([
+            'flex items-center justify-center px-6 text center text-nowrap h-12 text-xs pt-1 cursor-pointer',
+            'text-xl text-primary font-bold rounded-2xl w-full bg-white border border-primary hover:bg-sky transition-colors',
+        ])
+    >
+        <x-icons.upload />
+        <p>{{ $text }}</p>
+    </label>
+    <div 
+        class="font-bold text-dark-gray px-6 cursor-pointer"
+        @click="fileUrl='{{ $defaultImage }}'"
+        >
+        <p>DELETE</p>
+    </div>
+    <input
+        {{ $attributes }}
+        id="{{ $id }}"
+        type="file" 
+        class="hidden"
+        @change="fileUrl = URL.createObjectURL($event.target.files[0])"
+    >
+</div>

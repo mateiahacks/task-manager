@@ -37,7 +37,7 @@ class SessionController extends Controller
 
 	public function edit(): View
 	{
-		return view('auth.edit');
+		return view('auth.edit', ['user' => Auth::user()]);
 	}
 
 	public function destroy(): RedirectResponse
