@@ -1,7 +1,7 @@
 @props(['id', 'defaultImage', 'currentImage', 'text', 'name'])
 
 <div>
-    <div x-data="{ fileUrl: '{{ $currentImage }}' }" class="flex items-center gap-4">
+    <div x-data="{ fileUrl: '{{ $currentImage }}', remove: false }" class="flex items-center gap-4">
         <template x-if="fileUrl">
             <img :src="fileUrl" alt="Preview" class="w-20 h-20 object-cover" />
         </template>
@@ -17,7 +17,7 @@
         </label>
         <div 
             class="font-bold text-dark-gray px-6 cursor-pointer"
-            @click="fileUrl='{{ $defaultImage }}'"
+            @click="fileUrl='{{ $defaultImage }}'; remove=true; console.log('teest')"
             >
             <p>DELETE</p>
         </div>
@@ -27,8 +27,9 @@
             type="file" 
             class="hidden"
             accept="image/*"
-            @change="fileUrl = URL.createObjectURL($event.target.files[0])"
+            @change="fileUrl = URL.createObjectURL($event.target.files[0]); remove=false"
         >
+        <input type="hidden" name="{{"delete_$name"}}" :value="remove ? 1 : 0">
     </div>
     <x-forms.error :name="$name"/>
 </div>

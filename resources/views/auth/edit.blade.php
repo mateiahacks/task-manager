@@ -43,8 +43,8 @@
                     <x-image-upload
                         id="cover"
                         name="cover"
-                        defaultImage="{{ Storage::url('covers/cover.png') }}"
-                        currentImage="{{ Storage::url('covers/cover.png') }}"
+                        defaultImage="{{ Storage::url('covers/default-cover.png') }}"
+                        currentImage="{{ Storage::url(Storage::disk('public')->exists('covers/cover.png') ? 'covers/cover.png' : 'covers/default-cover.png') }}"
                         text="UPLOAD COVER"
                     />
                     <x-image-upload

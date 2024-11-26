@@ -36,6 +36,8 @@ class ProfileRequest extends FormRequest
 			'new_password_confirm' => 'nullable|same:new_password',
 			'avatar'               => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
 			'cover'                => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+			'delete_avatar'        => 'nullable|boolean',
+			'delete_cover'         => 'nullable|boolean',
 		];
 	}
 

@@ -7,6 +7,7 @@ use App\Http\Requests\ProfileRequest;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
@@ -46,6 +47,17 @@ class SessionController extends Controller
 	{
 		$user = User::find(Auth::user()->id);
 
+		// delete cover if delete_cover field is true
+		if ($request->delete_cover) {
+			Storage::disk('public')->delete('covers/cover.png');
+		}
+
+		// delete avatar if delete_avatar field is true
+		if ($request->delete_avatar) {
+			Storage::disk('public')->delete($user->avatar);
+			$user->avatar = null;
+		}
+
 		// Change password if provided
 		if ($request->filled('new_password')) {
 			$user->password = $request->new_password;
@@ -58,7 +70,7 @@ class SessionController extends Controller
 
 		// Handle avatar if uploaded
 		if ($request->hasFile('avatar')) {
-			$avatarName = $user->email . '.' . $request->file('avatar')->extension();
+			$avatarName = $user->email . '.png';
 			$user->avatar = $request->file('avatar')->storeAs('avatars', $avatarName, 'public');
 		}
 

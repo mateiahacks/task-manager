@@ -1,5 +1,5 @@
 @php
-$img_path = Storage::url('covers/cover.png');
+$img_path = Storage::url(Storage::disk('public')->exists('covers/cover.png') ? 'covers/cover.png' : 'covers/default-cover.png');
 @endphp
 
 <x-global-layout>
