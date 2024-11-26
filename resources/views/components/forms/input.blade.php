@@ -1,7 +1,7 @@
 @props(['label' => '', 'name' => '', 'id' => '', 'type' => '', 'size' => 'lg'])
 @php
-    $formated_name = str_replace(['[', ']'], ['.', ''], $name);
-    $defaults = [ 'value' => old($formated_name) ];
+    $formatted_name = str_replace(['[', ']'], ['.', ''], $name);
+    $defaults = [ 'value' => old($formatted_name) ];
     $input_class = [
         'w-full rounded-2xl bg-sky focus:border focus:border-primary focus:outline-none',
         'border border-red-500' => $errors->has(str_replace(['[', ']'], ['.', ''], $name)),
@@ -12,7 +12,6 @@
 @endphp
 
 <x-forms.field :$size :$label :$name x-data="{ showPassword: false }">
-
     @if($id === "login_password")
             <input 
             {{ $attributes }} 
@@ -44,5 +43,5 @@
             />
         </div>
     @endif
-    <x-forms.error :name="$formated_name" />
+    <x-forms.error :name="$formatted_name" />
 </x-forms.field>

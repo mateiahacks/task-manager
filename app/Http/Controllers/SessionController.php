@@ -46,6 +46,11 @@ class SessionController extends Controller
 	{
 		$user = User::find(Auth::user()->id);
 
+		// Change password if provided
+		if ($request->filled('new_password')) {
+			$user->password = $request->new_password;
+		}
+
 		// Handle cover image if uploaded
 		if ($request->hasFile('cover')) {
 			$request->file('cover')->storeAs('covers', 'cover.png', 'public');
@@ -59,7 +64,7 @@ class SessionController extends Controller
 
 		$user->save();
 
-		return redirect()->back()->with('success', 'Profile updated successfully!');
+		return redirect()->route('tasks.index');
 	}
 
 	public function destroy(): RedirectResponse

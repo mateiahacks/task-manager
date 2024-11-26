@@ -50,7 +50,7 @@
                     <x-image-upload
                         id="avatar"
                         name="avatar"
-                        defaultImage="/storage/profile.png"
+                        defaultImage="{{ Storage::url('avatars/profile.png')}}"
                         currentImage="{{Storage::url(Auth::user()->avatar ? Auth::user()->avatar : 'avatars/profile.png') }}"
                         text="UPLOAD PROFILE"
                     />
