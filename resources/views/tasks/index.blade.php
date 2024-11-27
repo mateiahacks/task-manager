@@ -25,7 +25,7 @@
         <div class="w-[20%]">{{ __('dashboard.name_column') }}</div>
         <div class="w-[30%]">{{ __('dashboard.desc_column') }}</div>
         <div class="w-[13%] flex items-center gap-3">
-            <p>{{ __('dashboard.created_at_column') }}</p>
+            <p class="text-nowrap">{{ __('dashboard.created_at_column') }}</p>
             <div>
                 <a href={{ filterURL(['sort_by' => 'created_at', 'sort_order' => 'asc']) }}>
                     <x-icons.sort-up />
