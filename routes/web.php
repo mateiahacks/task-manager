@@ -10,22 +10,29 @@ Route::get('lang/{locale}', [LocaleController::class, 'index'])->name('change.la
 
 Route::middleware('auth')->group(function () {
 	Route::get('/', [AppController::class, 'index'])->name('home');
-	Route::get('/tasks', [TaskController::class, 'index'])->name('tasks.index');
-	Route::get('/tasks/create', [TaskController::class, 'create'])->name('tasks.create');
-	Route::post('/tasks', [TaskController::class, 'store'])->name('tasks.store');
-	Route::get('/tasks/{task}', [TaskController::class, 'show'])->name('tasks.show');
-	Route::get('/tasks/{task}/edit', [TaskController::class, 'edit'])->name('tasks.edit');
-	Route::delete('/tasks/{task}', [TaskController::class, 'destroy'])
-		->name('tasks.delete')
-		->can('delete', 'task');
-	Route::patch('/tasks/{task}', [TaskController::class, 'update'])
-		->name('tasks.update')
-		->can('update', 'task');
-	Route::post('/tasks/delete_old', [TaskController::class, 'deleteOldTasks'])
-		->name('tasks.deleteOld');
+
+	// Task Routes
+	Route::prefix('tasks')->name('tasks.')->controller(TaskController::class)->group(function () {
+		Route::get('/', 'index')->name('index');
+		Route::get('/create', 'create')->name('create');
+		Route::post('/', 'store')->name('store');
+		Route::get('/{task}', 'show')->name('show');
+		Route::get('/{task}/edit', 'edit')->name('edit');
+		Route::delete('/{task}', 'destroy')->name('delete')->can('delete', 'task');
+		Route::patch('/{task}', 'update')->name('update')->can('update', 'task');
+		Route::post('/delete_old', 'deleteOldTasks')->name('deleteOld');
+	});
+
+	// Profile Routes
+	Route::prefix('profile')->name('auth.')->controller(SessionController::class)->group(function () {
+		Route::get('/', 'edit')->name('edit');
+		Route::patch('/', 'update')->name('update');
+	});
 });
 
 // Auth
-Route::get('/login', [SessionController::class, 'create'])->name('login');
-Route::post('/login', [SessionController::class, 'store'])->name('login.store');
-Route::post('/logout', [SessionController::class, 'destroy'])->name('logout');
+Route::controller(SessionController::class)->group(function () {
+	Route::get('/login', 'create')->name('login');
+	Route::post('/login', 'store')->name('login.store');
+	Route::post('/logout', 'destroy')->name('logout');
+});

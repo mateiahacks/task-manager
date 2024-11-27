@@ -1,12 +1,12 @@
 @php
-$img_path = 'resources/assets/images/intersect.png';
+$img_path = Storage::url(Storage::disk('public')->exists('covers/cover.png') ? 'covers/cover.png' : 'covers/default-cover.png');
 @endphp
 
 <x-global-layout>
     <div class="w-1/2 h-ful hidden md:block">
         <img 
             class="h-full object-cover object-center"
-            src={{ Vite::asset($img_path) }} 
+            src={{ $img_path }} 
             alt="intersect"
         >
     </div>

@@ -1,6 +1,5 @@
 @php
-    $img_url = 'resources/assets/images/profile.png';
-    $font_size = '';
+    $img_url = Storage::url(Auth::user()->avatar ? Auth::user()->avatar : 'avatars/profile.png');
 @endphp
 
 <x-global-layout>
@@ -8,20 +7,20 @@
         <div class="space-y-28 flex flex-col items-center">
             <img 
                 class="w-24 rounded-full"
-                src={{ Vite::asset($img_url) }} 
+                src={{ $img_url }} 
                 alt="profile" 
             />
 
             <div class="flex flex-col gap-10">
-                <a href={{ route('tasks.index') }} class="flex items-center gap-3 cursor-pointer">
+                <a href="{{ route('tasks.index') }}" class="flex items-center gap-3 cursor-pointer">
                     <x-icons.task />
                     <p>{{ __('dashboard.my_tasks') }}</p>
                 </a>
-                <a href={{ route('tasks.index', ['past_due' => true]) }} class="flex items-center gap-3 cursor-pointer">
+                <a href="{{ route('tasks.index', ['past_due' => true]) }}" class="flex items-center gap-3 cursor-pointer">
                     <x-icons.hourglass />
                     <p>{{ __('dashboard.due_tasks') }}</p>
                 </a>
-                <a class="flex items-center gap-3 cursor-pointer">
+                <a href="{{ route('auth.edit') }}" class="flex items-center gap-3 cursor-pointer">
                     <x-icons.profile />
                     <p>{{ __('dashboard.profile') }}</p>
                 </a>
@@ -36,9 +35,9 @@
             </button>
         </form>
     </div>
-    <div class="w-[88%] h-full relative p-24">
+    <div class="w-[88%] h-full relative p-24 overflow-auto">
         {{ $slot }}
-        <div class="absolute bottom-10 right-16">
+        <div class="fixed bottom-10 right-16">
             <x-lang-switcher />
         </div>
     </div>
