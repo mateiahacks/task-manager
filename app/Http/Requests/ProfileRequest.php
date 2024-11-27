@@ -22,9 +22,9 @@ class ProfileRequest extends FormRequest
 	public function rules(): array
 	{
 		return [
-			'current_password'     => 'required_with:new_password|current_password:web',
+			'current_password'     => 'nullable|required_with:new_password|current_password:web',
 			'new_password'         => 'nullable|string|min:4|different:current_password',
-			'new_password_confirm' => 'nullable|same:new_password',
+			'new_password_confirm' => 'same:new_password',
 			'avatar'               => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
 			'cover'                => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
 			'delete_avatar'        => 'nullable|boolean',
