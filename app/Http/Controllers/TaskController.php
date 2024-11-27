@@ -77,6 +77,6 @@ class TaskController extends Controller
 		// Delete all tasks where due_date is in the past
 		Task::where('due_date', '<', now())->delete();
 
-		return redirect()->back();
+		return redirect()->route('tasks.index');
 	}
 }
