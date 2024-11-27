@@ -7,7 +7,7 @@
             <div class="w-full">
                 <x-forms.input 
                     type="{{ __('profile-page.profile') }}"
-                    label="E-mail"
+                    label="{{ __('profile-page.email') }}"
                     size="sm"
                     disabled
                     value="{{ $user->email }}"

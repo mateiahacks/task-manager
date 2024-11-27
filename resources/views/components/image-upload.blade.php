@@ -19,7 +19,7 @@
             class="font-bold text-dark-gray px-6 cursor-pointer"
             @click="fileUrl='{{ $defaultImage }}'; remove=true; console.log('teest')"
             >
-            <p>DELETE</p>
+            <p>{{ __('profile-page.delete') }}</p>
         </div>
         <input
             id="{{ $id }}"
