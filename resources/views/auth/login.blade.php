@@ -1,5 +1,6 @@
 @php
-$img_path = Storage::url(Storage::disk('public')->exists('covers/cover.png') ? 'covers/cover.png' : 'covers/default-cover.png');
+$img_path = Storage::disk('public')->exists('covers/cover.png') ? 
+    Storage::url('covers/cover.png') : Vite::asset('resources/assets/default-cover.png');
 @endphp
 
 <x-global-layout>

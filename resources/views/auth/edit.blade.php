@@ -42,15 +42,15 @@
                     <x-image-upload
                         id="cover"
                         name="cover"
-                        defaultImage="{{ Storage::url('covers/default-cover.png') }}"
-                        currentImage="{{ Storage::url(Storage::disk('public')->exists('covers/cover.png') ? 'covers/cover.png' : 'covers/default-cover.png') }}"
+                        defaultImage="{{ Vite::asset('resources/assets/default-cover.png') }}"
+                        currentImage="{{ Storage::disk('public')->exists('covers/cover.png') ? Storage::url('covers/cover.png') : Vite::asset('assets/default-cover.png') }}"
                         text="{{ __('profile-page.upload_cover') }}"
                     />
                     <x-image-upload
                         id="avatar"
                         name="avatar"
-                        defaultImage="{{ Storage::url('avatars/profile.png')}}"
-                        currentImage="{{Storage::url(Auth::user()->avatar ? Auth::user()->avatar : 'avatars/profile.png') }}"
+                        defaultImage="{{ Vite::asset('resources/assets/default-profile.png')}}"
+                        currentImage="{{Auth::user()->avatar ? Storage::url(Auth::user()->avatar) : Vite::asset('resources/assets/default-profile.png') }}"
                         text="{{ __('profile-page.upload_profile') }}"
                     />
                 </div>
