@@ -82,3 +82,10 @@ A feature-rich TODO application built with **Laravel**. This application allows 
     php artisan user:create
 ```
 2.  Log in with the created credentials
+
+## Production
+https://task-manager.mate-giorbelidze.redberryinternship.ge/
+
+**Test User:**
+mail: admin@mail.com
+password: admin123
