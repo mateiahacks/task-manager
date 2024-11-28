@@ -1,5 +1,5 @@
 @php
-    $img_url = Auth::user()->avatar ? Storage::url(Auth::user()->avatar) : Vite::asset('resources/assets/default-profile.png');
+    $img_url = Storage::url(Auth::user()->avatar ? Auth::user()->avatar : 'avatars/profile.png');
 @endphp
 
 <x-global-layout>
