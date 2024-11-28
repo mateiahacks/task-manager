@@ -23,7 +23,12 @@ A feature-rich TODO application built with **Laravel**. This application allows 
 - **PHP** >= 8.2  
 - **Composer** >= 2.0  
 - **Laravel** >= 10.0  
-- A supported database (MySQL, SQLite, etc.)
+- A supported database SQLite
+
+## Tech Stack
+
+- **Laravel@6.x** - back-end framework
+- **Spatie Translatable** - package for translations 
 
 ## Installation 🛠️
 
@@ -33,24 +38,40 @@ A feature-rich TODO application built with **Laravel**. This application allows 
    cd todo-application
 ```
 
-1. Install dependencies:
+2. Install dependencies:
 ```bash
     composer install
     npm install
     npm run build
-    cp .env.example .env
-    php artisan key:generate
-    php artisan storage:link
-    touch database/database.sqlite
 ```
 
-1. Database migrations and seeding:
+3. Set up the **.env** file: Copy the **.env.example** file and configure your database credentials.:
 ```bash
+    cp .env.example .env
+```
+
+4.  Generate the application key:
+```bash
+    php artisan key:generate
+```
+
+5.  Link storage:
+```bash
+    php artisan storage:link
+```
+
+6. Create SQLite database and migrate:
+```bash
+    touch database/database.sqlite
     php artisan migrate
+```
+
+7. Optionally seed the database:
+```bash
     php artisan db:seed
 ```
 
-1. Start the development server:
+8. Start the development server:
 ```bash
     php artisan serve   
 ```
