@@ -43,7 +43,7 @@
                         id="cover"
                         name="cover"
                         defaultImage="{{ Vite::asset('resources/assets/default-cover.png') }}"
-                        currentImage="{{ Storage::disk('public')->exists('covers/cover.png') ? Storage::url('covers/cover.png') : Vite::asset('assets/default-cover.png') }}"
+                        currentImage="{{ Storage::disk('public')->exists('covers/cover.png') ? Storage::url('covers/cover.png') : Vite::asset('resources/assets/default-cover.png') }}"
                         text="{{ __('profile-page.upload_cover') }}"
                     />
                     <x-image-upload
