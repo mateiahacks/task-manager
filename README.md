@@ -3,11 +3,11 @@
 A feature-rich TODO application built with **Laravel**. This application allows users to manage tasks efficiently with features such as sorting, profile management, and customizable website appearance.
 
 ## Table of Contents
-- [Features](#features)
-- [Prerequisites](#prerequisites)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Resources](#resources)
+- [Features](#features-)
+- [Prerequisites](#prerequisites-)
+- [Installation](#installation-)
+- [Usage](#usage-)
+- [Resources](#resources-)
 - [Production](#production)
 
 
