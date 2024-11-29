@@ -2,6 +2,14 @@
 
 A feature-rich TODO application built with **Laravel**. This application allows users to manage tasks efficiently with features such as sorting, profile management, and customizable website appearance.
 
+### Table of Contents
+- [Features](#features)
+- [Prerequisites](#prerequisites)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Resources](#resources)
+- [Production](#production)
+
 ## Features 🚀
 
 - **User Management**
@@ -18,17 +26,18 @@ A feature-rich TODO application built with **Laravel**. This application allows 
     - **Creation Date**  
     - **Due Date**  
 
-## Prerequisites
+## Prerequisites ✅
 
 - **PHP** >= 8.2  
 - **Composer** >= 2.0  
 - **Laravel** >= 10.0  
 - A supported database SQLite
 
-## Tech Stack
+## Tech Stack 🛠️
 
-- **Laravel@6.x** - back-end framework
+- **Laravel@11.x** - back-end framework
 - **Spatie Translatable** - package for translations 
+- **Alpine.js** - javascript framework
 
 ## Installation 🛠️
 
@@ -83,9 +92,17 @@ A feature-rich TODO application built with **Laravel**. This application allows 
 ```
 2.  Log in with the created credentials
 
+## Resources 📚
+1. Database schema
+    - View database schema on [DrawSQL](https://drawsql.app/teams/anubis-3/diagrams/task-manager)
+2. UI Design:
+    - Explore the user interface design on [Figma](https://www.figma.com/design/HkL8NHL7914PBgdYb6D3zN/Laravel-Dev?node-id=0-1&node-type=canvas&t=CBwFtvYPFoGRUzgF-0).
+
+
+
 ## Production
 https://task-manager.mate-giorbelidze.redberryinternship.ge/
 
 **Test User:**
-mail: admin@mail.com
-password: admin123
+- mail: admin@mail.com
+- password: admin123
