@@ -35,7 +35,7 @@ A feature-rich TODO application built with **Laravel**. This application allows 
 
 - **PHP** >= 8.2  
 - **Composer** >= 2.0  
-- **Laravel** >= 10.0  
+- **Laravel** >= 11.0  
 - A supported database SQLite
 
 
