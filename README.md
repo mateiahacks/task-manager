@@ -2,13 +2,15 @@
 
 A feature-rich TODO application built with **Laravel**. This application allows users to manage tasks efficiently with features such as sorting, profile management, and customizable website appearance.
 
-### Table of Contents
+## Table of Contents
 - [Features](#features)
 - [Prerequisites](#prerequisites)
 - [Installation](#installation)
 - [Usage](#usage)
 - [Resources](#resources)
 - [Production](#production)
+
+
 
 ## Features 🚀
 
@@ -26,6 +28,8 @@ A feature-rich TODO application built with **Laravel**. This application allows 
     - **Creation Date**  
     - **Due Date**  
 
+
+
 ## Prerequisites ✅
 
 - **PHP** >= 8.2  
@@ -33,11 +37,15 @@ A feature-rich TODO application built with **Laravel**. This application allows 
 - **Laravel** >= 10.0  
 - A supported database SQLite
 
+
+
 ## Tech Stack 🛠️
 
 - **Laravel@11.x** - back-end framework
 - **Spatie Translatable** - package for translations 
 - **Alpine.js** - javascript framework
+
+
 
 ## Installation 🛠️
 
@@ -84,6 +92,8 @@ A feature-rich TODO application built with **Laravel**. This application allows 
 ```bash
     php artisan serve   
 ```
+
+
 ## Usage 💻
 
 1. Create a new user:
@@ -91,6 +101,8 @@ A feature-rich TODO application built with **Laravel**. This application allows 
     php artisan user:create
 ```
 2.  Log in with the created credentials
+
+
 
 ## Resources 📚
 1. Database schema
