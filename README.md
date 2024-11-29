@@ -5,7 +5,8 @@ A feature-rich TODO application built with **Laravel**. This application allows 
 ## Table of Contents
 - [Features](#features-)
 - [Prerequisites](#prerequisites-)
-- [Installation](#installation-)
+- [Installation](#installation)
+- [Tech Stack](#tech-stack)
 - [Usage](#usage-)
 - [Resources](#resources-)
 - [Production](#production)
@@ -39,7 +40,7 @@ A feature-rich TODO application built with **Laravel**. This application allows 
 
 
 
-## Tech Stack 🛠️
+## Tech Stack
 
 - **Laravel@11.x** - back-end framework
 - **Spatie Translatable** - package for translations 
@@ -47,7 +48,7 @@ A feature-rich TODO application built with **Laravel**. This application allows 
 
 
 
-## Installation 🛠️
+## Installation
 
 1. Clone the repository:  
 ```bash
