@@ -1,5 +1,6 @@
-@props(['label' => '', 'name' => '', 'id' => '', 'type' => '', 'size' => 'lg'])
+@props(['label' => '', 'name' => '', 'id' => '', 'type' => '', 'size' => 'lg', 'x-model'])
 @php
+    $isPassword = $type === "password";
     $formatted_name = str_replace(['[', ']'], ['.', ''], $name);
     $defaults = [ 'value' => old($formatted_name) ];
     $input_class = [
@@ -7,18 +8,19 @@
         'border border-red-500' => $errors->has(str_replace(['[', ']'], ['.', ''], $name)),
         'px-7 pt-12 pb-4' => $size === "lg",
         'px-7 pt-7 pb-6' => $size === "sm",
-        'px-7 pt-9 pb-[12px] text-light-gray' => $size === "sm" && $label, 
     ];
 @endphp
 
-<x-forms.field :$size :$label :$name x-data="{ showPassword: false }">
-    @if($id === "login_password")
+<x-forms.field :$size :$label :$name x-data="{ showPassword: false, inputValue: '' }">
+    @if($isPassword)
             <input 
             {{ $attributes }} 
             :type="showPassword ? 'text' : 'password'"
             id="{{ $id }}"
             name="{{ $name }}"
+            x-model="inputValue"
             @class($input_class)
+            :class="inputValue ? 'px-7 pt-9 pb-[16px] text-light-gray' : ''"
         />
     @else
         <div class="relative">
@@ -31,11 +33,11 @@
         </div>
     @endif
 
-    @if ($id === "login_password")
+    @if ($isPassword)
         <div class="absolute top-8 right-8 cursor-pointer">
             <x-icons.eye-on
                 x-show="!showPassword" 
-                @click="showPassword = true" 
+                @click="showPassword = true"
             />
             <x-icons.eye-off 
                 @click="showPassword = false" 

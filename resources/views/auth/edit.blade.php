@@ -20,18 +20,21 @@
                         type="password"
                         placeholder="{{ __('profile-page.current_password') }}"
                         size="sm"
+                        label="{{ __('profile-page.current_password') }}"
                         name="current_password"
                     />
                     <x-forms.input 
                         type="password"
                         placeholder="{{ __('profile-page.new_password') }}"
                         size="sm"
+                        label="{{ __('profile-page.current_password') }}"
                         name="new_password"
                     />
                     <x-forms.input 
                         type="password"
                         placeholder="{{ __('profile-page.repeat_password') }}"
                         size="sm"
+                        label="{{ __('profile-page.current_password') }}"
                         name="new_password_confirm"
                     />
                 </div>
