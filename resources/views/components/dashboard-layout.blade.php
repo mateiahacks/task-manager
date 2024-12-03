@@ -6,7 +6,7 @@
     <div class="flex flex-col py-12 gap-5 justify-between items-center w-[12%] h-full bg-sky rounded-lg">
         <div class="space-y-28 flex flex-col items-center">
             <img 
-                class="w-24 rounded-full"
+                class="w-24 h-24 rounded-full object-cover object-center"
                 src={{ $img_url }} 
                 alt="profile" 
             />
