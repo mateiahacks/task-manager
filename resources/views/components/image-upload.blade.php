@@ -1,23 +1,24 @@
 @props(['id', 'defaultImage', 'currentImage', 'text', 'name'])
 
 <div>
-    <div x-data="{ fileUrl: '{{ $currentImage }}', remove: false }" class="flex items-center gap-4">
+    <div x-data="{ fileUrl: '{{ $currentImage }}', remove: false }" class="flex items-center gap-6">
         <template x-if="fileUrl">
-            <img :src="fileUrl" alt="Preview" class="w-20 h-20 object-cover" />
+            <img :src="fileUrl" alt="Preview" class="w-20 h-20 object-cover object-center rounded-lg" />
         </template>
         <label
             for="{{ $id }}"
             @class([
-                'flex items-center justify-center px-6 text center text-nowrap h-12 text-xs pt-1 cursor-pointer',
-                'text-xl text-primary font-bold rounded-2xl w-full bg-white border border-primary hover:bg-sky transition-colors',
+                'flex items-center gap-2 justify-center px-6 text-nowrap h-12 text-[15px] pt-1 cursor-pointer',
+                'text-xl text-primary font-bold rounded-2xl w-60 bg-white border border-primary hover:bg-sky transition-colors',
             ])
         >
-            <x-icons.upload />
+            <x-icons.upload class="mb-1"/>
             <p>{{ $text }}</p>
         </label>
         <div 
             class="font-bold text-dark-gray px-6 cursor-pointer"
-            @click="fileUrl='{{ $defaultImage }}'; remove=true; console.log('teest')"
+            @click="fileUrl='{{ $defaultImage }}'; remove=true;"
+            x-show="fileUrl !== '{{ $defaultImage }}'"
             >
             <p>{{ __('profile-page.delete') }}</p>
         </div>
