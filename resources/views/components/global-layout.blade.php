@@ -9,7 +9,7 @@
 </head>
 
 <body>
-    <div class="h-screen w-full flex">
+    <div class="h-screen w-full flex p-10">
         {{ $slot }}
     </div>
 </body>

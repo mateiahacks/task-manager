@@ -36,7 +36,7 @@
 
             </div>
         </div>
-        <div class="w-[13%] flex items-center gap-3">
+        <div class="w-[13%] flex items-center gap-3 text-nowrap">
             <p>{{ __('dashboard.due_date_column') }}</p>
             <div>
                 <a href={{ filterURL(['sort_by' => 'due_date', 'sort_order' => 'asc']) }}>

@@ -5,7 +5,7 @@ $img_path = Storage::url(Storage::disk('public')->exists('covers/cover.png') ? '
 <x-global-layout>
     <div class="w-1/2 h-ful hidden md:block">
         <img 
-            class="h-full object-cover object-center"
+            class="h-full object-cover object-center rounded-l-3xl"
             src={{ $img_path }} 
             alt="intersect"
         >
