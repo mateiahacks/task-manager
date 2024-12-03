@@ -1,4 +1,4 @@
-@props(['label' => '', 'name' => '', 'id' => '', 'type' => '', 'size' => 'lg', 'x-model'])
+@props(['label' => '', 'name' => '', 'id' => '', 'type' => '', 'size' => 'lg', 'value' => '', 'disabled'=>false])
 @php
     $isPassword = $type === "password";
     $formatted_name = str_replace(['[', ']'], ['.', ''], $name);
@@ -8,10 +8,11 @@
         'border border-red-500' => $errors->has(str_replace(['[', ']'], ['.', ''], $name)),
         'px-7 pt-12 pb-4' => $size === "lg",
         'px-7 pt-7 pb-6' => $size === "sm",
+        'text-light-gray' => $disabled
     ];
 @endphp
 
-<x-forms.field :$size :$label :$name x-data="{ showPassword: false, inputValue: '' }">
+<x-forms.field :$disabled :$size :$label :$name x-data="{ showPassword: false, inputValue: '{{ $value }}' }">
     @if($isPassword)
             <input 
             {{ $attributes }} 
@@ -28,7 +29,10 @@
                 {{ $attributes($defaults) }} 
                 type="{{ $type }}"
                 name="{{ $name }}"
+                disabled="{{ $disabled }}"
+                value="{{ $value }}"
                 @class($input_class)
+                :class="inputValue ? 'px-7 pt-9 pb-[16px] text-light-gray' : ''"
             />
         </div>
     @endif

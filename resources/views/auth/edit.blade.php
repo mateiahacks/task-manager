@@ -9,7 +9,7 @@
                     type="{{ __('profile-page.profile') }}"
                     label="{{ __('profile-page.email') }}"
                     size="sm"
-                    disabled
+                    disabled="true"
                     value="{{ $user->email }}"
                 />
 
