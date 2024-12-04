@@ -1,4 +1,8 @@
 <x-dashboard-layout>
+    <a class="flex items-center gap-1 ml-20 cursor-pointer" href="{{ route('tasks.index') }}">
+        <x-icons.arrow-left class="mb-1"/>
+        <p class="text-xl">BACK</p>
+    </a>
     <div class="flex items-center justify-center">
         <form method="POST" action="{{ route('auth.update') }}" class="w-[35%] flex flex-col items-center gap-10" enctype="multipart/form-data">
             @csrf
@@ -43,19 +47,21 @@
                     <h2 class="text-center text-dark-gray">{{ __('profile-page.change_photos') }}</h2>
 
                     <x-image-upload
-                        id="cover"
-                        name="cover"
-                        defaultImage="{{ Storage::url('covers/default-cover.png') }}"
-                        currentImage="{{ Storage::url(Storage::disk('public')->exists('covers/cover.png') ? 'covers/cover.png' : 'covers/default-cover.png') }}"
-                        text="{{ __('profile-page.upload_cover') }}"
-                    />
-                    <x-image-upload
                         id="avatar"
                         name="avatar"
                         defaultImage="{{ Storage::url('avatars/profile.png')}}"
                         currentImage="{{Storage::url(Auth::user()->avatar ? Auth::user()->avatar : 'avatars/profile.png') }}"
                         text="{{ __('profile-page.upload_profile') }}"
                     />
+
+                    <x-image-upload
+                        id="cover"
+                        name="cover"
+                        defaultImage="{{ Storage::url('covers/default-cover.png') }}"
+                        currentImage="{{ Storage::url(Storage::disk('public')->exists('covers/cover.png') ? 'covers/cover.png' : 'covers/default-cover.png') }}"
+                        text="{{ __('profile-page.upload_cover') }}"
+                    />
+                    
                 </div>
                 <x-forms.button type="submit">{{ __('profile-page.change') }}</x-forms.button>
             </div>

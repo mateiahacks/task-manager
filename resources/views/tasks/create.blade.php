@@ -6,16 +6,19 @@
             <div class="w-full space-y-6">
                 <x-forms.input 
                     placeholder="{{ __('task-form.name_placeholder_en') }}"
+                    label="{{ __('task-form.name_placeholder_en') }}"
                     size="sm"
                     name="title[en]"
                 />
                 <x-forms.input 
                     placeholder="{{ __('task-form.name_placeholder_ka') }}"
+                    label="{{ __('task-form.name_placeholder_ka') }}"
                     size="sm"
                     name="title[ka]"
                 />
                 <x-forms.textarea 
                     placeholder="{{ __('task-form.desc_placeholder_en') }}"
+                    label="{{ __('task-form.desc_placeholder_en') }}"
                     name="description[en]"
                 />
                 <x-forms.textarea 

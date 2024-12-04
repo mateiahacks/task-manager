@@ -12,7 +12,7 @@
     ];
 @endphp
 
-<x-forms.field :$disabled :$size :$label :$name x-data="{ showPassword: false, inputValue: '{{ $value }}' }">
+<x-forms.field :$disabled :$size :$label :$name x-data="{ showPassword: false, inputValue: '{{ addslashes(htmlspecialchars_decode($value)) }}' }">
     @if($isPassword)
             <input 
             {{ $attributes }} 
@@ -21,7 +21,7 @@
             name="{{ $name }}"
             x-model="inputValue"
             @class($input_class)
-            :class="inputValue ? 'px-7 pt-9 pb-[16px] text-light-gray' : ''"
+            :class="inputValue ? 'px-7 pt-9 pb-[16px]' : ''"
         />
     @else
         <div class="relative">
@@ -30,8 +30,9 @@
                 type="{{ $type }}"
                 name="{{ $name }}"
                 value="{{ $value }}"
+                x-model="inputValue"
                 @class($input_class)
-                :class="inputValue ? 'px-7 pt-9 pb-[16px] text-light-gray' : ''"
+                :class="inputValue || '{{ $type === "date" }}' ? 'px-7 pt-9 pb-[16px]' : ''"
             />
         </div>
     @endif

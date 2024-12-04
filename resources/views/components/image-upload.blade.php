@@ -8,11 +8,11 @@
         <label
             for="{{ $id }}"
             @class([
-                'flex items-center gap-2 justify-center px-6 text-nowrap h-12 text-[15px] pt-1 cursor-pointer',
+                'flex items-center gap-2 justify-center px-6 text-nowrap h-12 text-[14px] pt-1 cursor-pointer',
                 'text-xl text-primary font-bold rounded-2xl w-60 bg-white border border-primary hover:bg-sky transition-colors',
             ])
         >
-            <x-icons.upload class="mb-1"/>
+            <x-icons.upload class="mb-1 w-5"/>
             <p>{{ $text }}</p>
         </label>
         <div 

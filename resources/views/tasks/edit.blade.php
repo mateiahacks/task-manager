@@ -7,23 +7,27 @@
             <div class="w-full space-y-6">
                 <x-forms.input 
                     placeholder="{{ __('task-form.name_placeholder_en') }}"
+                    label="{{ __('task-form.name_placeholder_en') }}"
                     size="sm"
                     name="title[en]"
                     value="{{ $task->getTranslation('title', 'en') }}"
                 />
                 <x-forms.input 
                     placeholder="{{ __('task-form.name_placeholder_ka') }}"
+                    label="{{ __('task-form.name_placeholder_ka') }}"
                     size="sm"
                     name="title[ka]"
                     value="{{ $task->getTranslation('title', 'ka') }}"
                 />
                 <x-forms.textarea 
                     placeholder="{{ __('task-form.desc_placeholder_en') }}"
+                    label="{{ __('task-form.desc_placeholder_en') }}"
                     name="description[en]"
                     value="{{ $task->getTranslation('description', 'en') }}"
                 />
                 <x-forms.textarea 
                     placeholder="{{ __('task-form.name_placeholder_ka') }}"
+                    label="{{ __('task-form.name_placeholder_ka') }}"
                     name="description[ka]"
                     value="{{ $task->getTranslation('description', 'ka') }}"
                 />

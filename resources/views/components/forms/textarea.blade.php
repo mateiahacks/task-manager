@@ -8,10 +8,13 @@
     ];
 @endphp
 
-<x-forms.field :$label :$name>
+<x-forms.field size="sm" :$label :$name x-data="{ inputValue: '{{ addslashes(htmlspecialchars_decode($value)) }}' }">
     <textarea 
         {{ $attributes($defaults) }}
-        name={{ $name }} 
-        @class($input_class)>{{ htmlspecialchars_decode($value ? $value : old($formated_name)) }}</textarea>
+        name="{{ $name }}" 
+        x-model="inputValue"
+        @class($input_class)
+        :class="inputValue ? 'pt-9' : '' "
+        >{{ htmlspecialchars_decode($value ? $value : old($formated_name)) }}</textarea>
     <x-forms.error :name="$formated_name" />
 </x-forms.field>
