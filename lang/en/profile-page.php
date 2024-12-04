@@ -26,4 +26,5 @@ return [
 	'upload_cover'                   => 'UPLOAD COVER',
 	'delete'                         => 'DELETE',
 	'change'                         => 'CHANGE',
+	'back'                           => 'BACK',
 ];

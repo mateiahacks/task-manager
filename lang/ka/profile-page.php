@@ -26,4 +26,5 @@ return [
 	'upload_cover'                   => 'ატვირთე ფონი',
 	'delete'                         => 'წაშლა',
 	'change'                         => 'შეცვლა',
+	'back'                           => 'უკან',
 ];

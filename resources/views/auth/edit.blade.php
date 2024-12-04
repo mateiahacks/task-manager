@@ -1,7 +1,7 @@
 <x-dashboard-layout>
     <a class="flex items-center gap-1 ml-20 cursor-pointer" href="{{ route('tasks.index') }}">
         <x-icons.arrow-left class="mb-1"/>
-        <p class="text-xl">BACK</p>
+        <p class="text-xl">{{ __('profile-page.back') }}</p>
     </a>
     <div class="flex items-center justify-center">
         <form method="POST" action="{{ route('auth.update') }}" class="w-[35%] flex flex-col items-center gap-10" enctype="multipart/form-data">
