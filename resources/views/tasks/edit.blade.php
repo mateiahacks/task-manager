@@ -26,8 +26,8 @@
                     value="{{ $task->getTranslation('description', 'en') }}"
                 />
                 <x-forms.textarea 
-                    placeholder="{{ __('task-form.name_placeholder_ka') }}"
-                    label="{{ __('task-form.name_placeholder_ka') }}"
+                    placeholder="{{ __('task-form.desc_placeholder_ka') }}"
+                    label="{{ __('task-form.desc_placeholder_ka') }}"
                     name="description[ka]"
                     value="{{ $task->getTranslation('description', 'ka') }}"
                 />
