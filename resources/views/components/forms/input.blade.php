@@ -2,7 +2,7 @@
 @php
     $isPassword = $type === "password";
     $formatted_name = str_replace(['[', ']'], ['.', ''], $name);
-    $defaults = [ 'value' => old($formatted_name) ];
+    $defaults = $disabled ? ['value' => old($formatted_name), 'disabled' => true] : [ 'value' => old($formatted_name) ];
     $input_class = [
         'w-full rounded-2xl bg-sky focus:border focus:border-primary focus:outline-none',
         'border border-red-500' => $errors->has(str_replace(['[', ']'], ['.', ''], $name)),
@@ -29,7 +29,6 @@
                 {{ $attributes($defaults) }} 
                 type="{{ $type }}"
                 name="{{ $name }}"
-                disabled="{{ $disabled }}"
                 value="{{ $value }}"
                 @class($input_class)
                 :class="inputValue ? 'px-7 pt-9 pb-[16px] text-light-gray' : ''"
