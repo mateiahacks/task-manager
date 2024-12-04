@@ -5,14 +5,20 @@
     $defaults = $disabled ? ['value' => old($formatted_name), 'disabled' => true] : [ 'value' => old($formatted_name) ];
     $input_class = [
         'w-full rounded-2xl bg-sky focus:border focus:border-primary focus:outline-none',
-        'border border-red-500' => $errors->has(str_replace(['[', ']'], ['.', ''], $name)),
+        'border border-red-500' => $errors->has($formatted_name),
         'px-7 pt-12 pb-4' => $size === "lg",
         'px-7 pt-7 pb-6' => $size === "sm",
         'text-light-gray' => $disabled
     ];
 @endphp
 
-<x-forms.field :$disabled :$size :$label :$name x-data="{ showPassword: false, inputValue: '{{ addslashes(htmlspecialchars_decode($value)) }}' }">
+<x-forms.field 
+    :$disabled :$size :$label :$name 
+    x-data="{ 
+        showPassword: false, 
+        inputValue: '{{ $errors->has($formatted_name) ? addslashes(htmlspecialchars_decode(old($formatted_name))) : addslashes(htmlspecialchars_decode($value)) }}' 
+    }"
+>
     @if($isPassword)
             <input 
             {{ $attributes }} 
