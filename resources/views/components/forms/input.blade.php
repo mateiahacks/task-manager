@@ -16,7 +16,7 @@
     :$disabled :$size :$label :$name 
     x-data="{ 
         showPassword: false, 
-        inputValue: '{{ $errors->has($formatted_name) ? addslashes(htmlspecialchars_decode(old($formatted_name))) : addslashes(htmlspecialchars_decode($value)) }}' 
+        inputValue: '{{ (!$value || $errors->has($formatted_name)) ? addslashes(htmlspecialchars_decode(old($formatted_name))) : addslashes(htmlspecialchars_decode($value)) }}' 
     }"
 >
     @if($isPassword)

@@ -10,7 +10,7 @@
 
 <x-forms.field 
     size="sm" :$label :$name 
-    x-data="{ inputValue: '{{ $errors->has($formatted_name) ? addslashes(htmlspecialchars_decode(old($formatted_name))) : addslashes(htmlspecialchars_decode($value)) }}' }"
+    x-data="{ inputValue: '{{ (!$value || $errors->has($formatted_name)) ? addslashes(htmlspecialchars_decode(old($formatted_name))) : addslashes(htmlspecialchars_decode($value)) }}' }"
     >
     <textarea 
         {{ $attributes($defaults) }}
