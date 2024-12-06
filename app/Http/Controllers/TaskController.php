@@ -11,7 +11,7 @@ use Illuminate\View\View;
 
 class TaskController extends Controller
 {
-	public function index(Request $request): View
+	public function index(Request $request): View | RedirectResponse
 	{
 		$query = Task::where('user_id', Auth::user()->id);
 
@@ -26,6 +26,11 @@ class TaskController extends Controller
 		}
 
 		$tasks = $query->paginate(8);
+
+		//If page is empty return to previous page
+		if ($tasks->isEmpty()) {
+			return redirect()->route('tasks.index', ['page' => request()->input('page') - 1]);
+		}
 
 		return view('tasks.index', compact('tasks'));
 	}
