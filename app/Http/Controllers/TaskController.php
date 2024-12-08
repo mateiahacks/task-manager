@@ -27,8 +27,8 @@ class TaskController extends Controller
 
 		$tasks = $query->paginate(8);
 
-		//If page is empty return to previous page
-		if ($tasks->isEmpty()) {
+		//If page is empty return to previous page only if page is greater than 1.
+		if (request()->input('page') > 1 && $tasks->isEmpty()) {
 			return redirect()->route('tasks.index', ['page' => request()->input('page') - 1]);
 		}
 
